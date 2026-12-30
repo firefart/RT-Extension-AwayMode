@@ -101,8 +101,9 @@ Release steps, from repo root with RT fully installed (e.g. `RTHOME=/rt-6.0.3`):
    them), and validate `META.yml` with `CPAN::Meta->load_file('META.yml')` /
    `CPAN::Meta::Validator`.
 
-`Makefile`, `MYMETA.*`, `META.*`, and the built `.tar.gz` are gitignored — they're per-release
-build output, not checked in. `MANIFEST` and `inc/` _are_ checked in. There is no GPG signing
+`Makefile`, `MYMETA.*`, `META.json`, and the built `.tar.gz` are gitignored — they're per-release
+build output, not checked in. `MANIFEST`, `META.yml` and `inc/` _are_ checked in: without `META.yml`,
+`make install` from a git checkout fails. Update its `version` whenever `$VERSION` is bumped. There is no GPG signing
 (`sign;` was deliberately dropped from `Makefile.PL` — PAUSE doesn't require signed distributions).
 
 #### Automated publishing (`.github/workflows/publish.yml`)
